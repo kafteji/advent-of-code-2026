@@ -1,0 +1,16 @@
+load("@rules_cc//cc:defs.bzl", "cc_binary", "cc_library")
+
+cc_library(
+    name = "lib",
+    hdrs = glob(["include/**/*.hpp"]),
+    includes = ["include"],
+)
+
+cc_binary(
+    name = "test",
+    srcs = glob(["tests/**/*.cpp"]),
+    deps = [
+        ":lib",
+        "@googletest//:gtest_main",
+    ],
+)
