@@ -1,0 +1,20 @@
+---
+name: pipeline
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Sources
+        uses: actions/checkout@v7
+
+      - name: Build
+        run: bazelisk build //:test
+
+      - name: Test
+        run: bazelisk run  //:test
