@@ -1,5 +1,6 @@
 #include <cstdlib>
 #include <fstream>
+#include <numeric>
 #include <print>
 #include <string>
 #include <unordered_map>
@@ -19,16 +20,15 @@ int main(int argc, char** argv) {
                   return x.second > y.second;
               });
     std::println("id book size: {}", id_book.size());
-    auto result = 1;
-    for (auto i = 0; i < 3; ++i) {
-        result *= inventory[i].first;
-    }
+    auto id_accumulator = [](int acc, const std::pair<int, int>& elem) {
+        return acc * elem.first;
+    };
+    auto result = std::accumulate(
+        inventory.begin(), std::next(inventory.begin(), 3), 1, id_accumulator);
     std::println("most frequent result: {}", result);
-
-    result = 1;
-    for (auto i = 1; i <= 3; ++i) {
-        result *= inventory[inventory.size() - i].first;
-    }
+    result =
+        std::accumulate(inventory.rbegin(), std::next(inventory.rbegin(), 3), 1,
+                        id_accumulator);
     std::println("least frequent result: {}", result);
     return EXIT_SUCCESS;
 }
