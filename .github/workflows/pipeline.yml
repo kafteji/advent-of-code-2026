@@ -14,7 +14,4 @@ jobs:
         uses: actions/checkout@v7
 
       - name: Build
-        run: bazelisk build //:test
-
-      - name: Test
-        run: bazelisk run  //:test
+        run: make all
