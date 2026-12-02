@@ -12,4 +12,4 @@ day01:
 
 
 clean:
-	rm puzzles/**/a.out
+	rm $(DIR)/**/a.out
